@@ -1,78 +1,62 @@
-[![Netlify Status](https://api.netlify.com/api/v1/badges/dcc7220a-821d-4eea-8aee-a56236301d08/deploy-status)](https://app.netlify.com/sites/todo-app-davide-martinco/deploys)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Made with React](https://img.shields.io/badge/Made%20with-React-blue.svg)](https://reactjs.org/)
-[![Made with Next.js](https://img.shields.io/badge/Made%20with-Next.js-blue.svg)](https://nextjs.org/)
-[![TypeScript Ready](https://img.shields.io/badge/TypeScript-Ready-blueviolet)](https://www.typescriptlang.org/)
-[![Styled with Tailwind CSS](https://img.shields.io/badge/Styled%20with-Tailwind_CSS-teal.svg)](https://tailwindcss.com/)
+# ToDo App
 
+Applicazione web per gestire più liste di attività. I dati restano nel browser (`localStorage`): non servono registrazione né server.
 
-# 📝 Todo List App - Organizza la Tua Giornata con Efficacia
+**Demo:** <https://todo-app-davide-martinco.netlify.app>
 
-**Un'applicazione web moderna e intuitiva per la gestione delle tue attività, costruita con React, TypeScript e Tailwind CSS, con persistenza dei dati grazie a localStorage.**
+![Una lista della spesa nell'app, con attività completate e da completare](docs/screenshot.png)
 
-![Screenshot della Todo List App](app/assets/todo-app-screenshot.JPG)
+## Funzioni
 
-## ✨ Panoramica
+- Più liste: creazione, rinomina ed eliminazione con conferma
+- Attività: aggiunta, modifica, completamento ed eliminazione
+- Contatore delle attività completate
+- Ricerca, filtro per stato (tutte, in corso, fatte) e ordinamento per data o alfabetico
+- Salvataggio automatico, con recupero dei dati validi se quelli salvati sono danneggiati
+- Interfaccia adatta a mobile e utilizzabile da tastiera
 
-"Todo List App" è una soluzione semplice ma potente per tenere traccia delle tue attività e aumentare la tua produttività.  Sviluppata utilizzando le più moderne tecnologie web come React per l'interfaccia utente dinamica, TypeScript per la robustezza del codice e Tailwind CSS per uno styling rapido e responsivo, questa app offre un'esperienza utente fluida e piacevole.  Le tue liste di attività sono salvate direttamente nel browser grazie a `localStorage`, garantendo che i tuoi dati siano sempre disponibili e privati, anche dopo aver chiuso la pagina.
+## Stack
 
-## 🚀 Funzionalità Principali
+- Next.js 15.5 (App Router) e React 19.3
+- TypeScript 5
+- Tailwind CSS 3.4 e Heroicons 2
+- Vitest 4 ed ESLint 9
 
-*   **Creazione, Lettura, Aggiornamento ed Eliminazione (CRUD) di Attività:**
-    *   Aggiungi rapidamente nuove attività alla tua lista con descrizioni dettagliate.
-    *   Visualizza facilmente la tua lista di attività, sia completate che in sospeso.
-    *   Modifica le descrizioni delle attività per mantenere le tue liste sempre aggiornate.
-    *   Elimina attività non più necessarie con un'animazione di scorrimento laterale intuitiva.
+## Avvio in locale
 
-*   **Gestione Avanzata delle Attività:**
-    *   **Contrassegna le Attività come Complete:**  Indica visivamente le attività completate per monitorare i tuoi progressi.
-    *   **Ricerca Potente:**  Trova rapidamente attività specifiche all'interno delle tue liste grazie alla funzionalità di ricerca testuale.
-    *   **Persistenza Dati Locale (localStorage):**  Le tue attività sono salvate in modo sicuro e privato nel tuo browser e saranno disponibili anche al riavvio o alla chiusura della pagina.
-    *   **Layout Responsivo:**  L'applicazione è progettata per funzionare perfettamente su desktop e dispositivi mobili, adattandosi a diverse dimensioni dello schermo.
-    *   **Word Break:** Gestione elegante di parole molto lunghe, evitando overflow e mantenendo un layout pulito e leggibile.
+Serve Node.js 22 o successivo.
 
-## 🛠️ Tecnologie Utilizzate
+```bash
+git clone https://github.com/davide017017/ToDo-App.git
+cd ToDo-App
+npm ci
+npm run dev
+```
 
-*   **Frontend:**
-    *   **[React](https://reactjs.org/)**:  Libreria JavaScript per la costruzione di interfacce utente dinamiche e reattive.
-    *   **[TypeScript](https://www.typescriptlang.org/)**:  Superset di JavaScript che aggiunge tipizzazione statica per un codice più robusto e manutenibile.
-    *   **[Tailwind CSS](https://tailwindcss.com/)**:  Framework CSS utility-first per uno styling rapido, responsivo e personalizzabile.
-    *   **[Heroicons](https://heroicons.com/)**:  Libreria di icone SVG per un'interfaccia utente moderna e intuitiva.
+L'app risponde su <http://localhost:3000>.
 
-## ⚙️ Installazione e Utilizzo (Sviluppo Locale)
+| Comando | Descrizione |
+| --- | --- |
+| `npm run dev` | Server di sviluppo |
+| `npm run build` | Build di produzione |
+| `npm start` | Avvio della build (richiede `npm run build`) |
+| `npm run lint` | Controllo con ESLint |
+| `npm run typecheck` | Controllo dei tipi |
+| `npm test` | Test |
 
-Se desideri eseguire l'applicazione in locale per sviluppo o test:
+## Struttura
 
-1.  **Clona il repository:**
-    ```bash
-    git clone [https://github.com/davide017017/ToDo-App](https://github.com/davide017017/ToDo-App)
-    cd [nome della cartella del repository]
-    ```
+```text
+app/
+  components/   componenti dell'interfaccia
+  styles/       stili globali
+  utils/        stato, salvataggio, filtri e ordinamento
+  layout.tsx    struttura della pagina e metadati
+  page.tsx      pagina principale
+public/         icone, manifest e anteprima social
+tests/          test
+```
 
-2.  **Installa le dipendenze:**
-    ```bash
-    npm install  # oppure yarn install
-    ```
+## Licenza
 
-3.  **Avvia l'applicazione in modalità sviluppo:**
-    ```bash
-    npm start    # oppure yarn start
-    ```
-
-    L'applicazione sarà disponibile all'indirizzo `http://localhost:3000` (o un'altra porta indicata nel terminale).
-
-## 🌐 Demo Online
-
-Puoi provare la "Todo List App" direttamente online tramite Netlify:
-
-[Link alla tua applicazione Netlify -  `https://todo-app-davide-martinco.netlify.app/` oppure `https://app.netlify.com/sites/todo-app-davide-martinco/deploys` ]
-
-## 📜 Licenza
-
-Questo progetto è distribuito sotto la [Licenza MIT](LICENSE).
-
-## 🧑‍💻 Autore
-
-[davide017017 - Davide Martinco] - [[Link al tuo profilo GitHub o Portfolio ](https://github.com/davide017017)]
-
-**Realizzato con ❤️ e codice da davide017017**
+[MIT](LICENSE)

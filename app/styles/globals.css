@@ -2,24 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #b0efff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #4c96c7;
-    --foreground: #000000;
-  }
-}
-
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: #171717;
+  background-color: #0b1533;
   font-family: Arial, Helvetica, sans-serif;
 }
-
 
 .tabs-scrollbar::-webkit-scrollbar {
   height: 17px;

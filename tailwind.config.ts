@@ -1,25 +1,13 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
 
-export default {
-  content: [
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
-  theme: {
-    extend: {
-      colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-      },
-    },
-  },
+const config: Config = {
+  content: ['./app/**/*.{ts,tsx}'],
   plugins: [
-    function ({ addUtilities }: { addUtilities: (utilities: Record<string, Record<string, string>>) => void }) {
-      addUtilities({
-        '.break-anywhere': {
-          'overflow-wrap': 'anywhere',
-        },
-      })
-    }
+    plugin(({ addUtilities }) => {
+      addUtilities({ '.break-anywhere': { 'overflow-wrap': 'anywhere' } });
+    }),
   ],
-} satisfies Config;
+};
+
+export default config;
