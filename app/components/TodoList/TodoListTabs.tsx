@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowDownIcon } from '@heroicons/react/24/outline';
 import { TodoList } from '../../types';
 
 interface TodoListTabsProps {
@@ -16,7 +15,7 @@ const TodoListTabs: React.FC<TodoListTabsProps> = ({ todoLists, currentListId, s
     }, [currentListId]);
 
     return (
-        <nav aria-label="Liste" className="tabs-scrollbar flex min-h-[3.75rem] border-b border-black overflow-x-auto overflow-y-hidden whitespace-nowrap">
+        <nav aria-label="Liste" className="tabs-scroll flex min-w-0 flex-grow items-start gap-1 overflow-x-auto overflow-y-hidden pb-1">
             {todoLists.map(list => {
                 const isCurrent = list.id === currentListId;
                 return (
@@ -26,12 +25,12 @@ const TodoListTabs: React.FC<TodoListTabsProps> = ({ todoLists, currentListId, s
                         type="button"
                         aria-current={isCurrent ? 'true' : undefined}
                         onClick={() => selectList(list.id)}
-                        className={`px-4 py-2 -mb-px m-2 font-medium shrink-0 rounded-t-md flex items-center focus-inset ${isCurrent
-                            ? 'text-black bg-gray-50 shadow-md border-b-4 border-blue-500'
-                            : 'focus-on-dark text-white bg-gray-700 border-b-2 border-transparent hover:border-gray-300 hover:bg-gray-200 hover:text-gray-900'}`}
+                        title={list.name}
+                        className={`focus-inset max-w-[9rem] sm:max-w-[12rem] shrink-0 truncate rounded-t px-3 text-sm font-medium ${isCurrent
+                            ? 'h-11 bg-white text-slate-900'
+                            : 'focus-on-dark h-10 bg-white/10 text-blue-100 hover:bg-white/20 hover:text-white'}`}
                     >
                         {list.name}
-                        {isCurrent && <ArrowDownIcon className="h-4 w-4 ml-1 text-blue-600" aria-hidden="true" />}
                     </button>
                 );
             })}

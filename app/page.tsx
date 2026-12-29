@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useReducer, useRef, useState } from 'react';
+import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { v4 as uuidv4 } from 'uuid';
 import FilterControls from './components/Filter/FilterControls';
 import SortControls from './components/Sort/SortControls';
@@ -23,9 +24,11 @@ export default function Page() {
     const [sortOrder, setSortOrder] = useState<SortOrderType>('recent');
     const [statusFilter, setStatusFilter] = useState<StatusFilterType>('all');
     const [searchTerm, setSearchTerm] = useState('');
+    const [isManagingLists, setIsManagingLists] = useState(false);
     const [isDeletingList, setIsDeletingList] = useState(false);
     const [hasSaveError, setHasSaveError] = useState(false);
     const todoListRef = useRef<HTMLUListElement>(null);
+    const manageButtonRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         dispatch({ type: 'load', lists: loadLists(localStorage), fallbackId: uuidv4() });
@@ -60,20 +63,42 @@ export default function Page() {
         setIsDeletingList(false);
     };
 
+    const closeListManagement = () => {
+        setIsManagingLists(false);
+        manageButtonRef.current?.focus();
+    };
+
     return (
         <>
-            <ListManagementControls
-                currentList={currentList}
-                createList={name => dispatch({ type: 'createList', listId: uuidv4(), name })}
-                renameList={(listId, name) => dispatch({ type: 'renameList', listId, name })}
-                requestDelete={() => setIsDeletingList(true)}
-            />
-            <TodoListTabs
-                todoLists={lists}
-                currentListId={currentListId}
-                selectList={listId => dispatch({ type: 'selectList', listId })}
-            />
-            <div className="paper rounded-t-md rounded-b-lg p-2 sm:p-4">
+            <div className="flex items-end gap-3">
+                <TodoListTabs
+                    todoLists={lists}
+                    currentListId={currentListId}
+                    selectList={listId => dispatch({ type: 'selectList', listId })}
+                />
+                <button
+                    ref={manageButtonRef}
+                    type="button"
+                    aria-expanded={isManagingLists}
+                    aria-controls="gestione-liste"
+                    onClick={() => setIsManagingLists(isOpen => !isOpen)}
+                    onKeyDown={event => { if (event.key === 'Escape') setIsManagingLists(false); }}
+                    className="btn btn-secondary focus-on-dark mb-1"
+                >
+                    <Cog6ToothIcon className="h-5 w-5" aria-hidden="true" />
+                    <span><span className="sr-only sm:not-sr-only">Gestione </span>Liste</span>
+                </button>
+            </div>
+            <div className="paper rounded-b p-2 sm:p-4">
+                {isManagingLists && (
+                    <ListManagementControls
+                        currentList={currentList}
+                        createList={name => dispatch({ type: 'createList', listId: uuidv4(), name })}
+                        renameList={(listId, name) => dispatch({ type: 'renameList', listId, name })}
+                        requestDelete={() => setIsDeletingList(true)}
+                        onClose={closeListManagement}
+                    />
+                )}
                 <TodoInput addTodo={addTodo} isDisabled={!isLoaded} />
                 <div className="mt-2 mb-4 flex items-start justify-between">
                     <SortControls sortOrder={sortOrder} setSortOrder={setSortOrder} />
@@ -85,7 +110,7 @@ export default function Page() {
                     />
                 </div>
                 {hasSaveError && (
-                    <p role="alert" className="mb-2 p-2 rounded border border-red-700 bg-red-50 text-red-800 text-sm">
+                    <p role="alert" className="mb-3 rounded border border-red-700 p-2 bg-red-50 text-red-800 text-sm">
                         Il browser non permette di salvare: le modifiche andranno perse alla chiusura della pagina.
                     </p>
                 )}
