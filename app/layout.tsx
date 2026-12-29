@@ -29,20 +29,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#172554',
+  themeColor: '#12122b',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="it">
-      <body className="bg-gradient-to-br from-blue-900 to-black font-sans min-h-dvh flex flex-col">
-        <header className="border-b border-white/20 bg-blue-950 text-white">
+      <body className="font-sans min-h-dvh flex flex-col">
+        <div className="aurora" aria-hidden="true">
+          <span className="aurora-teal" />
+          <span className="aurora-violet" />
+          <span className="aurora-magenta" />
+        </div>
+        <header className="border-b border-white/20 bg-[rgba(12,12,32,0.4)] text-center text-white">
           <h1 className="page-width py-3 text-xl font-semibold">ToDo App</h1>
         </header>
         <main className="page-width flex-grow py-6">
           {children}
         </main>
-        <footer className="border-t border-white/20 bg-blue-950 text-blue-100">
+        <footer className="border-t border-white/20 bg-[rgba(12,12,32,0.4)] text-center text-white">
           <p className="page-width py-3 text-sm">© {new Date().getFullYear()} davide017017</p>
         </footer>
       </body>

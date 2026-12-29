@@ -49,7 +49,58 @@
 
 body {
   color: #171717;
-  background-color: #0b1533;
+  background-color: #12122b;
+}
+
+/* Sfondo fisso dietro al contenuto: si anima solo transform. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora > span {
+  position: absolute;
+  width: 110vmax;
+  height: 110vmax;
+  animation: 60s ease-in-out infinite alternate;
+}
+
+.aurora > .aurora-teal {
+  top: -55vmax;
+  left: -50vmax;
+  background: radial-gradient(closest-side, rgba(15, 143, 138, 0.8), rgba(15, 143, 138, 0));
+  animation-name: aurora-teal;
+}
+
+.aurora > .aurora-violet {
+  top: -55vmax;
+  right: -50vmax;
+  background: radial-gradient(closest-side, rgba(122, 63, 196, 0.75), rgba(122, 63, 196, 0));
+  animation-name: aurora-violet;
+  animation-duration: 75s;
+}
+
+.aurora > .aurora-magenta {
+  right: -25vmax;
+  bottom: -65vmax;
+  background: radial-gradient(closest-side, rgba(194, 65, 127, 0.7), rgba(194, 65, 127, 0));
+  animation-name: aurora-magenta;
+  animation-duration: 90s;
+}
+
+@keyframes aurora-teal {
+  to { transform: translate(12%, 8%); }
+}
+
+@keyframes aurora-violet {
+  to { transform: translate(-12%, 10%); }
+}
+
+@keyframes aurora-magenta {
+  to { transform: translate(-14%, -8%); }
 }
 
 /* Il ribaltamento porta la barra di scorrimento sopra le linguette, che restano attaccate al foglio. */
@@ -63,14 +114,14 @@ body {
 }
 
 .tabs-scroll::-webkit-scrollbar-thumb {
-  background-color: #93b4e8;
+  background-color: rgba(255, 255, 255, 0.7);
   border-radius: theme('borderRadius.DEFAULT');
 }
 
 @supports not selector(::-webkit-scrollbar) {
   .tabs-scroll {
     scrollbar-width: thin;
-    scrollbar-color: #93b4e8 transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.7) transparent;
   }
 }
 
@@ -99,5 +150,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition-duration: 0.01ms !important;
+  }
+
+  .aurora > span[class] {
+    animation: none;
   }
 }

@@ -138,7 +138,7 @@ const TodoListTabs: React.FC<TodoListTabsProps> = ({ todoLists, currentListId, s
                                     setFormMode(null);
                                     selectList(list.id);
                                 }}
-                                className="focus-inset focus-on-dark h-10 max-w-[9rem] shrink-0 truncate rounded-t bg-white/10 px-3 text-sm font-medium text-blue-100 hover:bg-white/20 hover:text-white sm:max-w-[12rem]"
+                                className="focus-inset focus-on-dark h-10 max-w-[9rem] shrink-0 truncate rounded-t bg-[rgba(12,12,32,0.5)] px-3 text-sm font-medium text-white hover:bg-[rgba(12,12,32,0.8)] sm:max-w-[12rem]"
                             >
                                 {list.name}
                             </button>
@@ -203,7 +203,7 @@ const TodoListTabs: React.FC<TodoListTabsProps> = ({ todoLists, currentListId, s
                     setMenuLeft(null);
                     setFormMode('create');
                 }}
-                className="focus-inset focus-on-dark flex h-10 w-10 shrink-0 items-center justify-center rounded-t bg-white/10 text-blue-100 hover:bg-white/20 hover:text-white"
+                className="focus-inset focus-on-dark flex h-10 w-10 shrink-0 items-center justify-center rounded-t bg-[rgba(12,12,32,0.5)] text-white hover:bg-[rgba(12,12,32,0.8)]"
             >
                 <PlusIcon className="h-5 w-5" aria-hidden="true" />
             </button>
