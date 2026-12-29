@@ -4,6 +4,11 @@
 
 /* Due font: sans per l'interfaccia, mono per ciò che si scrive sul foglio. */
 @layer components {
+  /* Foglio, testata e footer: 768px più i margini laterali. */
+  .page-width {
+    @apply mx-auto w-full max-w-[49.5rem] px-3;
+  }
+
   .btn {
     @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded border px-3 text-sm font-medium;
   }

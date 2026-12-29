@@ -37,13 +37,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="it">
       <body className="bg-gradient-to-br from-blue-900 to-black font-sans min-h-dvh flex flex-col">
         <header className="border-b border-white/20 bg-blue-950 text-white">
-          <h1 className="mx-auto w-full px-3 py-3 text-xl font-semibold sm:px-8 lg:max-w-lg lg:px-0">ToDo App</h1>
+          <h1 className="page-width py-3 text-xl font-semibold">ToDo App</h1>
         </header>
-        <main className="w-full lg:max-w-lg mx-auto px-3 py-6 sm:px-8 lg:px-0 flex-grow">
+        <main className="page-width flex-grow py-6">
           {children}
         </main>
         <footer className="border-t border-white/20 bg-blue-950 text-blue-100">
-          <p className="mx-auto w-full px-3 py-3 text-sm sm:px-8 lg:max-w-lg lg:px-0">© {new Date().getFullYear()} davide017017</p>
+          <p className="page-width py-3 text-sm">© {new Date().getFullYear()} davide017017</p>
         </footer>
       </body>
     </html>
