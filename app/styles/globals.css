@@ -2,34 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Due font: sans per l'interfaccia, mono per ciò che si scrive sul foglio. */
+@layer components {
+  .btn {
+    @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded border px-3 text-sm font-medium;
+  }
+
+  .btn-primary {
+    @apply border-blue-700 bg-blue-700 text-white hover:border-blue-800 hover:bg-blue-800 disabled:border-slate-500 disabled:bg-slate-500;
+  }
+
+  .btn-secondary {
+    @apply border-slate-500 bg-white text-slate-800 hover:bg-slate-100;
+  }
+
+  .btn-secondary[aria-expanded='true'] {
+    @apply bg-yellow-100;
+  }
+
+  .btn-danger {
+    @apply border-red-700 bg-red-700 text-white hover:border-red-800 hover:bg-red-800;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded;
+  }
+
+  /* 16px su mobile: sotto questa misura iOS ingrandisce la pagina al tocco. */
+  .field {
+    @apply h-10 w-full min-w-0 rounded border border-slate-500 bg-white px-3 font-mono text-base text-slate-900 placeholder-slate-600 sm:text-sm;
+  }
+
+  .panel {
+    @apply rounded border border-slate-500 bg-white text-slate-800;
+  }
+}
+
 body {
   color: #171717;
   background-color: #0b1533;
-  font-family: Arial, Helvetica, sans-serif;
 }
 
-.tabs-scrollbar::-webkit-scrollbar {
-  height: 17px;
+/* Il ribaltamento porta la barra di scorrimento sopra le linguette, che restano attaccate al foglio. */
+.tabs-scroll,
+.tabs-scroll > * {
+  transform: scaleY(-1);
 }
 
-.tabs-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #56ccf2;
-  background-clip: padding-box;
-  border: 3px solid transparent;
-  border-radius: 7px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7);
+.tabs-scroll::-webkit-scrollbar {
+  height: 6px;
 }
 
-.tabs-scrollbar::-webkit-scrollbar-track {
-  background-color: #f8f4f0;
-  border-radius: 7px;
+.tabs-scroll::-webkit-scrollbar-thumb {
+  background-color: #93b4e8;
+  border-radius: theme('borderRadius.DEFAULT');
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .tabs-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #93b4e8 transparent;
+  }
 }
 
 .paper {
   background-color: #fff;
   background-image:
-    linear-gradient(#bdbdbd 1px, transparent 1px),
-    linear-gradient(90deg, #bdbdbd 1px, transparent 1px);
+    linear-gradient(#c3cfe0 1px, transparent 1px),
+    linear-gradient(90deg, #c3cfe0 1px, transparent 1px);
+  background-position: -1px -1px;
   background-size: 17px 17px;
 }
 

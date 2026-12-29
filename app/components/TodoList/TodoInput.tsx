@@ -20,12 +20,12 @@ const TodoInput: React.FC<TodoInputProps> = ({ addTodo, isDisabled }) => {
             <input
                 type="text"
                 aria-label="Nuova attività"
-                placeholder="Aggiungi una nuova attività..."
+                placeholder="Nuova attività…"
                 value={text}
                 onChange={event => setText(event.target.value)}
-                className="min-w-0 flex-grow p-3 border border-black rounded text-black text-sm bg-gradient-to-b from-blue-50 to-blue-200 placeholder-gray-800"
+                className="field"
             />
-            <button type="submit" className="shrink-0 px-3 rounded border border-black bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium">
+            <button type="submit" className="btn btn-primary">
                 Aggiungi
             </button>
         </form>
