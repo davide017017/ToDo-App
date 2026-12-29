@@ -5,10 +5,16 @@ interface IconButtonProps extends Omit<React.ComponentPropsWithRef<'button'>, 'a
     Icon: React.ElementType;
     variant?: 'primary' | 'secondary' | 'danger';
     // A sinistra per i pulsanti sul bordo destro: il tooltip non esce dallo schermo.
-    tooltipSide?: 'top' | 'left';
+    tooltipSide?: 'top' | 'top-end' | 'left';
 }
 
 const VARIANT_CLASSES = { primary: 'btn-primary', secondary: 'btn-secondary', danger: 'btn-danger' };
+
+const TOOLTIP_CLASSES = {
+    top: 'bottom-full left-0 mb-2',
+    'top-end': 'bottom-full right-0 mb-2',
+    left: 'right-full top-1/2 mr-2 -translate-y-1/2',
+};
 
 const IconButton: React.FC<IconButtonProps> = ({
     label, Icon, variant = 'secondary', tooltipSide = 'top', type = 'button', className = '', onClick, onKeyDown, ...buttonProps
@@ -43,7 +49,7 @@ const IconButton: React.FC<IconButtonProps> = ({
                 <span
                     aria-hidden="true"
                     data-tooltip
-                    className={`pointer-events-none absolute z-20 whitespace-nowrap rounded border border-slate-400 bg-slate-900 px-2 py-1 text-xs text-white ${tooltipSide === 'top' ? 'bottom-full left-0 mb-2' : 'right-full top-1/2 mr-2 -translate-y-1/2'}`}
+                    className={`pointer-events-none absolute z-20 whitespace-nowrap rounded border border-slate-400 bg-slate-900 px-2 py-1 text-xs text-white ${TOOLTIP_CLASSES[tooltipSide]}`}
                 >
                     {label}
                 </span>

@@ -1,17 +1,14 @@
 'use client'
 
 import React, { useEffect, useReducer, useRef, useState } from 'react';
-import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { v4 as uuidv4 } from 'uuid';
 import FilterControls from './components/Filter/FilterControls';
 import SortControls from './components/Sort/SortControls';
 import EmptyListMessage from './components/TodoList/EmptyListMessage';
-import ListManagementControls from './components/TodoList/ListManagementControls';
 import TodoInput from './components/TodoList/TodoInput';
 import TodoItem from './components/TodoList/TodoItem';
 import TodoListTabs from './components/TodoList/TodoListTabs';
 import ConfirmationDialog from './components/UI/ConfirmationDialog';
-import IconButton from './components/UI/IconButton';
 import { SortOrderType, StatusFilterType } from './types';
 import { loadLists, saveLists } from './utils/storage';
 import { initialState, todoReducer } from './utils/todoReducer';
@@ -25,11 +22,9 @@ export default function Page() {
     const [sortOrder, setSortOrder] = useState<SortOrderType>('recent');
     const [statusFilter, setStatusFilter] = useState<StatusFilterType>('all');
     const [searchTerm, setSearchTerm] = useState('');
-    const [isManagingLists, setIsManagingLists] = useState(false);
     const [isDeletingList, setIsDeletingList] = useState(false);
     const [hasSaveError, setHasSaveError] = useState(false);
     const todoListRef = useRef<HTMLUListElement>(null);
-    const manageButtonRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         dispatch({ type: 'load', lists: loadLists(localStorage), fallbackId: uuidv4() });
@@ -64,41 +59,17 @@ export default function Page() {
         setIsDeletingList(false);
     };
 
-    const closeListManagement = () => {
-        setIsManagingLists(false);
-        manageButtonRef.current?.focus();
-    };
-
     return (
         <>
-            <div className="flex items-end gap-3">
-                <TodoListTabs
-                    todoLists={lists}
-                    currentListId={currentListId}
-                    selectList={listId => dispatch({ type: 'selectList', listId })}
-                />
-                <IconButton
-                    ref={manageButtonRef}
-                    label="Gestione Liste"
-                    Icon={Cog6ToothIcon}
-                    tooltipSide="left"
-                    aria-expanded={isManagingLists}
-                    aria-controls="gestione-liste"
-                    onClick={() => setIsManagingLists(isOpen => !isOpen)}
-                    onKeyDown={event => { if (event.key === 'Escape') setIsManagingLists(false); }}
-                    className="focus-on-dark mb-1"
-                />
-            </div>
+            <TodoListTabs
+                todoLists={lists}
+                currentListId={currentListId}
+                selectList={listId => dispatch({ type: 'selectList', listId })}
+                createList={name => dispatch({ type: 'createList', listId: uuidv4(), name })}
+                renameList={(listId, name) => dispatch({ type: 'renameList', listId, name })}
+                requestDelete={() => setIsDeletingList(true)}
+            />
             <div className="paper rounded-b p-2 sm:p-4">
-                {isManagingLists && (
-                    <ListManagementControls
-                        currentList={currentList}
-                        createList={name => dispatch({ type: 'createList', listId: uuidv4(), name })}
-                        renameList={(listId, name) => dispatch({ type: 'renameList', listId, name })}
-                        requestDelete={() => setIsDeletingList(true)}
-                        onClose={closeListManagement}
-                    />
-                )}
                 <TodoInput addTodo={addTodo} isDisabled={!isLoaded} />
                 <div className="my-3 flex flex-wrap justify-between gap-2">
                     <SortControls sortOrder={sortOrder} setSortOrder={setSortOrder} />
