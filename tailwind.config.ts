@@ -14,7 +14,7 @@ export default {
     },
   },
   plugins: [
-    function ({ addUtilities }: { addUtilities: (utilities: Record<string, any>) => void }) {
+    function ({ addUtilities }: { addUtilities: (utilities: Record<string, Record<string, string>>) => void }) {
       addUtilities({
         '.break-anywhere': {
           'overflow-wrap': 'anywhere',

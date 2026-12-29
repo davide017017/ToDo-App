@@ -1,7 +1,7 @@
 import { TodoType, SortOrderType, FilterByType } from '../page'; 
 
 export const getSortedTodos = (todos: TodoType[], sortOrder: SortOrderType): TodoType[] => {
-    let sortedTodos = [...todos];
+    const sortedTodos = [...todos];
 
     switch (sortOrder) {
         case 'alphaAsc':

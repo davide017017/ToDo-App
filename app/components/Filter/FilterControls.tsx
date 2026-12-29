@@ -54,7 +54,7 @@ const FilterControls: React.FC<FilterControlsProps> = ({ showFilters, setShowFil
             {/* Riepilogo filtri attivi (quando il pannello è chiuso) */}
             {(filters.completed || filters.incomplete || searchTerm !== '') && !showFilters && (
                 <div className="max-w-full text-sm text-gray-700 m-1 p-1 bg-gray-50 rounded border border-orange-500 flex gap-2 items-center flex-col sm:flex-row">
-                    {searchTerm && <div className="px-2 py-1 bg-gray-200 rounded-full text-xs flex flew-row flex-nowrap items-center"><MagnifyingGlassIcon className="h-3 w-3 mr-1 text-orange-500"/> Ricerca: "{searchTerm}" <button onClick={() => setSearchTerm('')} className='ml-1 text-red-500'>X</button></div>} 
+                    {searchTerm && <div className="px-2 py-1 bg-gray-200 rounded-full text-xs flex flew-row flex-nowrap items-center"><MagnifyingGlassIcon className="h-3 w-3 mr-1 text-orange-500"/> Ricerca: &quot;{searchTerm}&quot; <button onClick={() => setSearchTerm('')} className='ml-1 text-red-500'>X</button></div>} 
                     {filters.completed && <div className="flex flex-nowrap px-1 py-1 bg-green-200 rounded-full text-xs items-center"><CheckIcon className="h-3 w-3 mr-1 text-green-500"/>Completati <button onClick={() => handleFilterChange('completed', false)} className='ml-1 text-red-500'>X</button></div>}
                     {filters.incomplete && <div className="flex flex-nowrap px-1 py-1 bg-blue-200 rounded-full text-xs items-center"><ClockIcon className="h-3 w-3 mr-1 text-blue-500"/>Incompleti <button onClick={() => handleFilterChange('incomplete', false)} className='ml-1 text-red-500'>X</button></div>}
                 </div>
