@@ -13,9 +13,9 @@ const getMessage = (hasTodos: boolean, searchTerm: string): string => {
 };
 
 const EmptyListMessage: React.FC<EmptyListMessageProps> = ({ hasTodos, searchTerm }) => (
-    <div className="text-center py-4 px-4 rounded-md bg-gray-50/90 border border-gray-400 border-dashed">
-        <PencilSquareIcon className="h-10 w-10 mx-auto text-gray-500 mb-2" aria-hidden="true" />
-        <p className="text-gray-700 text-sm italic break-anywhere">{getMessage(hasTodos, searchTerm)}</p>
+    <div className="rounded border border-dashed border-slate-500 bg-white/80 p-6 text-center">
+        <PencilSquareIcon className="mx-auto mb-2 h-8 w-8 text-slate-500" aria-hidden="true" />
+        <p className="break-anywhere text-sm text-slate-700">{getMessage(hasTodos, searchTerm)}</p>
     </div>
 );
 

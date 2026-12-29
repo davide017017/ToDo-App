@@ -134,12 +134,11 @@ export default function Page() {
                 {isLoaded && displayedTodos.length === 0 && (
                     <EmptyListMessage hasTodos={todos.length > 0} searchTerm={searchTerm} />
                 )}
-                <ul ref={todoListRef} tabIndex={-1} aria-label="Attività">
-                    {displayedTodos.map((todo, index) => (
+                <ul ref={todoListRef} tabIndex={-1} aria-label="Attività" className="space-y-2">
+                    {displayedTodos.map(todo => (
                         <TodoItem
                             key={todo.id}
                             todo={todo}
-                            index={index}
                             isRemoving={removingIds.includes(todo.id)}
                             toggleTodo={() => currentList && dispatch({ type: 'toggleTodo', listId: currentList.id, todoId: todo.id })}
                             editTodo={text => currentList && dispatch({ type: 'editTodo', listId: currentList.id, todoId: todo.id, text })}
