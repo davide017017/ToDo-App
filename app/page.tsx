@@ -9,12 +9,18 @@ import TodoInput from './components/TodoList/TodoInput';
 import TodoItem from './components/TodoList/TodoItem';
 import TodoListTabs from './components/TodoList/TodoListTabs';
 import ConfirmationDialog from './components/UI/ConfirmationDialog';
-import { SortOrderType, StatusFilterType } from './types';
+import { SortOrderType, StatusFilterType, TodoType } from './types';
 import { loadLists, saveLists } from './utils/storage';
 import { initialState, todoReducer } from './utils/todoReducer';
 import { getFilteredTodos, getSortedTodos } from './utils/todoUtils';
 
 const REMOVE_ANIMATION_MS = 300;
+const MAX_CONFIRM_TEXT_LENGTH = 80;
+
+const truncate = (text: string): string => {
+    const characters = Array.from(text);
+    return characters.length > MAX_CONFIRM_TEXT_LENGTH ? `${characters.slice(0, MAX_CONFIRM_TEXT_LENGTH).join('').trimEnd()}…` : text;
+};
 
 export default function Page() {
     const [{ lists, currentListId, isLoaded }, dispatch] = useReducer(todoReducer, initialState);
@@ -23,6 +29,7 @@ export default function Page() {
     const [statusFilter, setStatusFilter] = useState<StatusFilterType>('all');
     const [searchTerm, setSearchTerm] = useState('');
     const [isDeletingList, setIsDeletingList] = useState(false);
+    const [todoToDelete, setTodoToDelete] = useState<TodoType | null>(null);
     const [hasSaveError, setHasSaveError] = useState(false);
     const todoListRef = useRef<HTMLUListElement>(null);
 
@@ -52,6 +59,11 @@ export default function Page() {
             setRemovingIds(ids => ids.filter(id => id !== todoId));
             if (document.activeElement === document.body) todoListRef.current?.focus({ preventScroll: true });
         }, REMOVE_ANIMATION_MS);
+    };
+
+    const confirmDeleteTodo = () => {
+        if (currentList && todoToDelete) deleteTodo(currentList.id, todoToDelete.id);
+        setTodoToDelete(null);
     };
 
     const deleteCurrentList = () => {
@@ -113,17 +125,20 @@ export default function Page() {
                             isRemoving={removingIds.includes(todo.id)}
                             toggleTodo={() => currentList && dispatch({ type: 'toggleTodo', listId: currentList.id, todoId: todo.id })}
                             editTodo={text => currentList && dispatch({ type: 'editTodo', listId: currentList.id, todoId: todo.id, text })}
-                            deleteTodo={() => currentList && deleteTodo(currentList.id, todo.id)}
+                            requestDelete={() => setTodoToDelete(todo)}
                         />
                     ))}
                 </ul>
             </div>
             {isDeletingList && currentList && (
-                <ConfirmationDialog
-                    listName={currentList.name}
-                    onConfirm={deleteCurrentList}
-                    onCancel={() => setIsDeletingList(false)}
-                />
+                <ConfirmationDialog onConfirm={deleteCurrentList} onCancel={() => setIsDeletingList(false)}>
+                    Sei sicuro di voler eliminare la lista <strong>{currentList.name}</strong>? Questa azione è irreversibile.
+                </ConfirmationDialog>
+            )}
+            {todoToDelete && (
+                <ConfirmationDialog onConfirm={confirmDeleteTodo} onCancel={() => setTodoToDelete(null)}>
+                    Sei sicuro di voler eliminare l&apos;attività <strong>{truncate(todoToDelete.text)}</strong>? Questa azione è irreversibile.
+                </ConfirmationDialog>
             )}
         </>
     );

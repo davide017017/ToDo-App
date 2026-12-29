@@ -1,12 +1,12 @@
 import React, { useLayoutEffect, useRef } from 'react';
 
 interface ConfirmationDialogProps {
-    listName: string;
+    children: React.ReactNode;
     onConfirm: () => void;
     onCancel: () => void;
 }
 
-const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({ listName, onConfirm, onCancel }) => {
+const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({ children, onConfirm, onCancel }) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const cancelRef = useRef<HTMLButtonElement>(null);
 
@@ -27,11 +27,11 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({ listName, onCon
                 event.preventDefault();
                 onCancel();
             }}
-            className="panel m-auto w-[calc(100%-2rem)] max-w-md p-6 backdrop:bg-slate-950/70"
+            className="panel m-auto w-[calc(100%-2rem)] max-w-md p-6 backdrop:bg-[rgba(12,12,32,0.7)]"
         >
             <h2 id="titolo-conferma" className="mb-2 text-lg font-semibold text-slate-900">Conferma Eliminazione</h2>
             <p id="testo-conferma" className="mb-6 break-anywhere">
-                Sei sicuro di voler eliminare la lista <strong>{listName}</strong>? Questa azione è irreversibile.
+                {children}
             </p>
             <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={onConfirm} className="btn btn-danger">
