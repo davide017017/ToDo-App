@@ -134,7 +134,7 @@ export default function Page() {
                 {isLoaded && displayedTodos.length === 0 && (
                     <EmptyListMessage hasTodos={todos.length > 0} searchTerm={searchTerm} />
                 )}
-                <ul ref={todoListRef} tabIndex={-1} aria-label="Attività" className="space-y-2">
+                <ul ref={todoListRef} tabIndex={-1} aria-label="Attività" className="space-y-2 overflow-x-clip">
                     {displayedTodos.map(todo => (
                         <TodoItem
                             key={todo.id}
