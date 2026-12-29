@@ -37,3 +37,30 @@ body {
   background-color: #f8f4f0;
   border-radius: 7px;
 }
+
+.paper {
+  background-color: #fff;
+  background-image:
+    linear-gradient(#bdbdbd 1px, transparent 1px),
+    linear-gradient(90deg, #bdbdbd 1px, transparent 1px);
+  background-size: 17px 17px;
+}
+
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.focus-on-dark:focus-visible {
+  outline-color: #fde047;
+}
+
+.focus-inset:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

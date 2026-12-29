@@ -90,7 +90,7 @@ const ListManagementControls: React.FC<ListManagementControlsProps> = ({ current
                         setIsOpen(open => !open);
                         setFormMode(null);
                     }}
-                    className={`flex items-center py-2 px-3 rounded border border-black text-gray-800 ${isOpen ? 'bg-yellow-400 hover:bg-yellow-500 ring-2 ring-offset-2 ring-yellow-400' : 'bg-yellow-100 hover:bg-yellow-200'}`}
+                    className={`focus-on-dark flex items-center py-2 px-3 rounded border border-black text-gray-800 ${isOpen ? 'bg-yellow-400 hover:bg-yellow-500' : 'bg-yellow-100 hover:bg-yellow-200'}`}
                 >
                     <ListBulletIcon className="h-5 w-5 mr-2" aria-hidden="true" />
                     Gestione Liste
