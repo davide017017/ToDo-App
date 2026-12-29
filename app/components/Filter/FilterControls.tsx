@@ -2,6 +2,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import { AdjustmentsHorizontalIcon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { StatusFilterType } from '../../types';
 import { useDismiss } from '../../utils/useDismiss';
+import IconButton from '../UI/IconButton';
 
 const STATUS_OPTIONS: { value: StatusFilterType; label: string }[] = [
     { value: 'all', label: 'Tutte' },
@@ -52,17 +53,16 @@ const FilterControls: React.FC<FilterControlsProps> = ({ statusFilter, setStatus
     return (
         <>
             <div ref={containerRef} className="relative">
-                <button
+                <IconButton
                     ref={buttonRef}
-                    type="button"
+                    label="Filtri"
+                    Icon={AdjustmentsHorizontalIcon}
+                    variant={hasActiveFilters ? 'primary' : 'secondary'}
+                    tooltipSide="left"
                     aria-expanded={isOpen}
                     aria-controls="pannello-filtri"
                     onClick={() => setIsOpen(open => !open)}
-                    className="btn btn-secondary"
-                >
-                    <AdjustmentsHorizontalIcon className="h-5 w-5" aria-hidden="true" />
-                    Filtri
-                </button>
+                />
 
                 {isOpen && (
                     <div id="pannello-filtri" className="panel absolute right-0 top-full z-10 mt-1 w-[17.5rem] p-3 shadow-lg">

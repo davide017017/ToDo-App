@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { PlusIcon } from '@heroicons/react/24/outline';
+import IconButton from '../UI/IconButton';
 
 interface TodoInputProps {
     addTodo: (text: string) => void;
@@ -25,9 +27,7 @@ const TodoInput: React.FC<TodoInputProps> = ({ addTodo, isDisabled }) => {
                 onChange={event => setText(event.target.value)}
                 className="field"
             />
-            <button type="submit" className="btn btn-primary">
-                Aggiungi
-            </button>
+            <IconButton type="submit" label="Aggiungi" Icon={PlusIcon} variant="primary" tooltipSide="left" />
         </form>
     );
 };

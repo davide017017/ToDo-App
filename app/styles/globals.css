@@ -13,6 +13,10 @@
     @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded border px-3 text-sm font-medium;
   }
 
+  .btn-square {
+    @apply w-10 px-0;
+  }
+
   .btn-primary {
     @apply border-blue-700 bg-blue-700 text-white hover:border-blue-800 hover:bg-blue-800 disabled:border-slate-500 disabled:bg-slate-500;
   }
