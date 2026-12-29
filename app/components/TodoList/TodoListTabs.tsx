@@ -29,7 +29,7 @@ const ListNameForm: React.FC<ListNameFormProps> = ({ label, initialName = '', on
             ref={formRef}
             onSubmit={handleSubmit}
             onKeyDown={event => { if (event.key === 'Escape') onCancel(); }}
-            className="flex h-11 shrink-0 items-center rounded-t bg-white pl-1"
+            className="tab-active items-center pl-1"
         >
             <div className="w-32 sm:w-48">
                 <input
@@ -120,8 +120,9 @@ const TodoListTabs: React.FC<TodoListTabsProps> = ({ todoLists, currentListId, s
                 const target = event.target as Node;
                 if (!menuRef.current?.contains(target) && !menuButtonRef.current?.contains(target)) setMenuLeft(null);
             }}
-            className="relative flex items-end gap-1"
+            className="relative -mb-[var(--sheet-border)] flex items-end gap-1"
         >
+            {/* Il contenitore è ribaltato: il margine superiore delle linguette finisce in basso. */}
             <nav
                 aria-label="Liste"
                 onScroll={() => setMenuLeft(null)}
@@ -138,7 +139,7 @@ const TodoListTabs: React.FC<TodoListTabsProps> = ({ todoLists, currentListId, s
                                     setFormMode(null);
                                     selectList(list.id);
                                 }}
-                                className="focus-inset focus-on-dark h-10 max-w-[9rem] shrink-0 truncate rounded-t bg-[rgba(12,12,32,0.5)] px-3 text-sm font-medium text-white hover:bg-[rgba(12,12,32,0.8)] sm:max-w-[12rem]"
+                                className="focus-inset focus-on-dark mt-[var(--sheet-border)] h-10 max-w-[9rem] shrink-0 truncate rounded-t bg-[rgba(11,16,38,0.5)] px-3 text-sm font-medium text-white hover:bg-[rgba(11,16,38,0.8)] sm:max-w-[12rem]"
                             >
                                 {list.name}
                             </button>
@@ -159,7 +160,7 @@ const TodoListTabs: React.FC<TodoListTabsProps> = ({ todoLists, currentListId, s
                         );
                     }
                     return (
-                        <div key={list.id} ref={currentTabRef} className="flex h-11 shrink-0 rounded-t bg-white text-slate-900">
+                        <div key={list.id} ref={currentTabRef} className="tab-active">
                             <button
                                 ref={currentNameRef}
                                 type="button"
@@ -203,7 +204,7 @@ const TodoListTabs: React.FC<TodoListTabsProps> = ({ todoLists, currentListId, s
                     setMenuLeft(null);
                     setFormMode('create');
                 }}
-                className="focus-inset focus-on-dark flex h-10 w-10 shrink-0 items-center justify-center rounded-t bg-[rgba(12,12,32,0.5)] text-white hover:bg-[rgba(12,12,32,0.8)]"
+                className="focus-inset focus-on-dark mb-[var(--sheet-border)] flex h-10 w-10 shrink-0 items-center justify-center rounded-t bg-[rgba(11,16,38,0.5)] text-white hover:bg-[rgba(11,16,38,0.8)]"
             >
                 <PlusIcon className="h-5 w-5" aria-hidden="true" />
             </button>

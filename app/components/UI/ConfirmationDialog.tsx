@@ -27,7 +27,7 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({ children, onCon
                 event.preventDefault();
                 onCancel();
             }}
-            className="panel m-auto w-[calc(100%-2rem)] max-w-md p-6 backdrop:bg-[rgba(12,12,32,0.7)]"
+            className="panel m-auto w-[calc(100%-2rem)] max-w-md p-6 backdrop:bg-[rgba(11,16,38,0.7)]"
         >
             <h2 id="titolo-conferma" className="mb-2 text-lg font-semibold text-slate-900">Conferma Eliminazione</h2>
             <p id="testo-conferma" className="mb-6 break-anywhere">

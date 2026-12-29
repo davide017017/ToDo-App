@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#12122b',
+  themeColor: '#0b1026',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -37,17 +37,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="it">
       <body className="font-sans min-h-dvh flex flex-col">
         <div className="aurora" aria-hidden="true">
-          <span className="aurora-teal" />
-          <span className="aurora-violet" />
-          <span className="aurora-magenta" />
+          <span className="aurora-left" />
+          <span className="aurora-right" />
+          <span className="aurora-bottom" />
         </div>
-        <header className="border-b border-white/20 bg-[rgba(12,12,32,0.4)] text-center text-white">
+        <header className="border-b border-white/20 bg-[rgba(11,16,38,0.4)] text-center text-white">
           <h1 className="page-width py-3 text-xl font-semibold">ToDo App</h1>
         </header>
         <main className="page-width flex-grow py-6">
           {children}
         </main>
-        <footer className="border-t border-white/20 bg-[rgba(12,12,32,0.4)] text-center text-white">
+        <footer className="border-t border-white/20 bg-[rgba(11,16,38,0.4)] text-center text-white">
           <p className="page-width py-3 text-sm">© {new Date().getFullYear()} davide017017</p>
         </footer>
       </body>

@@ -42,14 +42,33 @@
     @apply h-10 w-full min-w-0 rounded border border-slate-500 bg-white px-3 font-mono text-base text-slate-900 placeholder-slate-600 sm:text-sm;
   }
 
+  /* La linguetta attiva copre il bordo superiore del foglio, così non resta una riga in mezzo. */
+  .tab-active {
+    @apply flex shrink-0 rounded-t bg-white text-slate-900;
+    height: calc(2.5rem + 2 * var(--sheet-border));
+    border: var(--sheet-border) solid var(--base);
+    border-bottom: 0;
+  }
+
   .panel {
     @apply rounded border border-slate-500 bg-white text-slate-800;
   }
 }
 
+:root {
+  --base: #0b1026;
+  --sheet-border: 3px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --sheet-border: 4px;
+  }
+}
+
 body {
   color: #171717;
-  background-color: #12122b;
+  background-color: var(--base);
 }
 
 /* Sfondo fisso dietro al contenuto: si anima solo transform. */
@@ -65,42 +84,42 @@ body {
   position: absolute;
   width: 110vmax;
   height: 110vmax;
-  animation: 60s ease-in-out infinite alternate;
+  animation: 20s ease-in-out infinite alternate;
 }
 
-.aurora > .aurora-teal {
+.aurora > .aurora-left {
   top: -55vmax;
   left: -50vmax;
-  background: radial-gradient(closest-side, rgba(15, 143, 138, 0.8), rgba(15, 143, 138, 0));
-  animation-name: aurora-teal;
+  background: radial-gradient(closest-side, rgba(23, 176, 140, 0.8), rgba(23, 176, 140, 0));
+  animation-name: aurora-left;
 }
 
-.aurora > .aurora-violet {
+.aurora > .aurora-right {
   top: -55vmax;
   right: -50vmax;
-  background: radial-gradient(closest-side, rgba(122, 63, 196, 0.75), rgba(122, 63, 196, 0));
-  animation-name: aurora-violet;
-  animation-duration: 75s;
+  background: radial-gradient(closest-side, rgba(42, 111, 219, 0.8), rgba(42, 111, 219, 0));
+  animation-name: aurora-right;
+  animation-duration: 25s;
 }
 
-.aurora > .aurora-magenta {
+.aurora > .aurora-bottom {
   right: -25vmax;
   bottom: -65vmax;
-  background: radial-gradient(closest-side, rgba(194, 65, 127, 0.7), rgba(194, 65, 127, 0));
-  animation-name: aurora-magenta;
-  animation-duration: 90s;
+  background: radial-gradient(closest-side, rgba(124, 92, 255, 0.8), rgba(124, 92, 255, 0));
+  animation-name: aurora-bottom;
+  animation-duration: 30s;
 }
 
-@keyframes aurora-teal {
-  to { transform: translate(12%, 8%); }
+@keyframes aurora-left {
+  to { transform: translate(28vmax, 16vmax) scale(1.15); }
 }
 
-@keyframes aurora-violet {
-  to { transform: translate(-12%, 10%); }
+@keyframes aurora-right {
+  to { transform: translate(-26vmax, 20vmax) scale(0.9); }
 }
 
-@keyframes aurora-magenta {
-  to { transform: translate(-14%, -8%); }
+@keyframes aurora-bottom {
+  to { transform: translate(-34vmax, -16vmax) scale(1.1); }
 }
 
 /* Il ribaltamento porta la barra di scorrimento sopra le linguette, che restano attaccate al foglio. */
@@ -126,6 +145,7 @@ body {
 }
 
 .paper {
+  border: var(--sheet-border) solid var(--base);
   background-color: #fff;
   background-image:
     linear-gradient(#c3cfe0 1px, transparent 1px),
