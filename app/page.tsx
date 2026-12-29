@@ -100,7 +100,7 @@ export default function Page() {
                     />
                 )}
                 <TodoInput addTodo={addTodo} isDisabled={!isLoaded} />
-                <div className="mt-2 mb-4 flex items-start justify-between">
+                <div className="my-3 flex flex-wrap justify-between gap-2">
                     <SortControls sortOrder={sortOrder} setSortOrder={setSortOrder} />
                     <FilterControls
                         statusFilter={statusFilter}
@@ -114,13 +114,23 @@ export default function Page() {
                         Il browser non permette di salvare: le modifiche andranno perse alla chiusura della pagina.
                     </p>
                 )}
-                <p role="status" className="mb-2 text-center text-sm font-medium text-gray-800">
+                <div className="flex items-center gap-3">
+                    <p role="status" className="text-sm font-medium text-slate-800">
+                        {todos.length > 0 && (
+                            <span className="mb-3 inline-block rounded border border-slate-400 bg-white px-2 py-1">
+                                {completedCount} di {todos.length} {todos.length === 1 ? 'completata' : 'completate'}
+                            </span>
+                        )}
+                    </p>
                     {todos.length > 0 && (
-                        <span className="inline-block px-3 py-1 rounded-full bg-white border border-gray-400">
-                            {completedCount} di {todos.length} {todos.length === 1 ? 'completata' : 'completate'}
-                        </span>
+                        <div aria-hidden="true" className="mb-3 h-2 flex-grow border border-slate-500 bg-white">
+                            <div
+                                className="h-full bg-blue-700 transition-[width] duration-300"
+                                style={{ width: `${(completedCount / todos.length) * 100}%` }}
+                            />
+                        </div>
                     )}
-                </p>
+                </div>
                 {isLoaded && displayedTodos.length === 0 && (
                     <EmptyListMessage hasTodos={todos.length > 0} searchTerm={searchTerm} />
                 )}

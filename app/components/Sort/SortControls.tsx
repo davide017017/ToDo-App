@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { BarsArrowDownIcon, BarsArrowUpIcon, CalendarDaysIcon, ListBulletIcon, NumberedListIcon } from '@heroicons/react/24/outline';
+import { BarsArrowDownIcon, BarsArrowUpIcon, CalendarDaysIcon, ListBulletIcon } from '@heroicons/react/24/outline';
 import { SortOrderType } from '../../types';
 import { useDismiss } from '../../utils/useDismiss';
 
@@ -58,13 +58,11 @@ const SortControls: React.FC<SortControlsProps> = ({ sortOrder, setSortOrder }) 
                 type="button"
                 aria-haspopup="menu"
                 aria-expanded={isOpen}
-                aria-label={`Ordina per: ${current.label}`}
                 onClick={() => setIsOpen(open => !open)}
-                className={`bg-gradient-to-r from-gray-300 to-gray-100 border border-gray-800 rounded-lg p-2 m-1 flex items-center hover:from-gray-200 hover:to-gray-400 ${isOpen ? 'ring-2 ring-blue-800' : ''}`}
+                className="btn btn-secondary"
             >
-                <NumberedListIcon className="h-5 w-5 mx-2" aria-hidden="true" />
-                <span>Ordina per:</span>
-                <current.Icon className="h-4 w-4 mx-1" aria-hidden="true" />
+                <current.Icon className="h-5 w-5" aria-hidden="true" />
+                Ordina: {current.label}
             </button>
             {isOpen && (
                 <div
@@ -72,7 +70,7 @@ const SortControls: React.FC<SortControlsProps> = ({ sortOrder, setSortOrder }) 
                     role="menu"
                     aria-label="Ordinamento"
                     onKeyDown={handleMenuKeyDown}
-                    className="absolute left-1 top-full mt-1 w-48 p-1 flex flex-col rounded-md shadow-xl shadow-black bg-white ring-1 ring-black/5 z-10"
+                    className="panel absolute left-0 top-full z-10 mt-1 flex w-48 flex-col p-1 shadow-lg"
                 >
                     {SORT_OPTIONS.map(({ value, label, Icon }) => {
                         const isSelected = value === sortOrder;
@@ -88,11 +86,11 @@ const SortControls: React.FC<SortControlsProps> = ({ sortOrder, setSortOrder }) 
                                     setIsOpen(false);
                                     buttonRef.current?.focus();
                                 }}
-                                className={`flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 ${isSelected ? 'font-bold bg-green-100' : ''}`}
+                                className={`focus-inset flex h-10 items-center gap-2 rounded px-3 text-sm hover:bg-slate-100 ${isSelected ? 'font-semibold' : ''}`}
                             >
-                                <Icon className="h-5 w-5 mr-2" aria-hidden="true" />
+                                <Icon className="h-5 w-5" aria-hidden="true" />
                                 {label}
-                                {isSelected && <span className="ml-auto text-green-700" aria-hidden="true">✓</span>}
+                                {isSelected && <span className="ml-auto text-blue-700" aria-hidden="true">✓</span>}
                             </button>
                         );
                     })}

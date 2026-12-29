@@ -9,6 +9,21 @@ const STATUS_OPTIONS: { value: StatusFilterType; label: string }[] = [
     { value: 'completed', label: 'Fatte' },
 ];
 
+interface FilterTagProps {
+    removeLabel: string;
+    onRemove: () => void;
+    children: React.ReactNode;
+}
+
+const FilterTag: React.FC<FilterTagProps> = ({ removeLabel, onRemove, children }) => (
+    <span className="flex h-8 min-w-0 items-center rounded border border-slate-500 bg-yellow-100 pl-2 text-xs text-slate-800">
+        <span className="truncate">{children}</span>
+        <button type="button" aria-label={removeLabel} onClick={onRemove} className="focus-inset flex h-8 w-8 shrink-0 items-center justify-center rounded">
+            <XMarkIcon className="h-4 w-4" aria-hidden="true" />
+        </button>
+    </span>
+);
+
 interface FilterControlsProps {
     statusFilter: StatusFilterType;
     setStatusFilter: (status: StatusFilterType) => void;
@@ -35,88 +50,84 @@ const FilterControls: React.FC<FilterControlsProps> = ({ statusFilter, setStatus
     };
 
     return (
-        <div ref={containerRef} className="relative flex flex-col items-end min-w-0">
-            <button
-                ref={buttonRef}
-                type="button"
-                aria-expanded={isOpen}
-                aria-controls="pannello-filtri"
-                onClick={() => setIsOpen(open => !open)}
-                className={`bg-gradient-to-r from-yellow-400 to-yellow-100 border border-yellow-800 rounded-lg p-2 m-1 flex items-center hover:from-yellow-200 hover:to-yellow-400 ${isOpen ? 'ring-2 ring-yellow-800' : ''}`}
-            >
-                <AdjustmentsHorizontalIcon className="h-5 w-5 mx-2" aria-hidden="true" />
-                Filtri
-            </button>
+        <>
+            <div ref={containerRef} className="relative">
+                <button
+                    ref={buttonRef}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls="pannello-filtri"
+                    onClick={() => setIsOpen(open => !open)}
+                    className="btn btn-secondary"
+                >
+                    <AdjustmentsHorizontalIcon className="h-5 w-5" aria-hidden="true" />
+                    Filtri
+                </button>
+
+                {isOpen && (
+                    <div id="pannello-filtri" className="panel absolute right-0 top-full z-10 mt-1 w-[17.5rem] p-3 shadow-lg">
+                        <div className="relative mb-2">
+                            <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-600" aria-hidden="true" />
+                            <input
+                                ref={searchRef}
+                                type="text"
+                                aria-label="Cerca tra le attività"
+                                placeholder="Cerca…"
+                                value={searchTerm}
+                                onChange={event => setSearchTerm(event.target.value)}
+                                className="field px-10"
+                            />
+                            {searchTerm && (
+                                <button
+                                    type="button"
+                                    aria-label="Cancella la ricerca"
+                                    onClick={() => {
+                                        setSearchTerm('');
+                                        searchRef.current?.focus();
+                                    }}
+                                    className="btn-icon focus-inset absolute right-0 top-0 text-slate-700"
+                                >
+                                    <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+                                </button>
+                            )}
+                        </div>
+                        <fieldset>
+                            <legend className="sr-only">Stato delle attività</legend>
+                            <div className="flex justify-between text-sm">
+                                {STATUS_OPTIONS.map(({ value, label }) => (
+                                    <label key={value} className="flex h-10 cursor-pointer items-center gap-2">
+                                        <input
+                                            type="radio"
+                                            name="stato-attivita"
+                                            value={value}
+                                            checked={statusFilter === value}
+                                            onChange={() => setStatusFilter(value)}
+                                            className="h-5 w-5 accent-blue-700"
+                                        />
+                                        {label}
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
+                    </div>
+                )}
+            </div>
 
             {hasActiveFilters && !isOpen && (
-                <div className="max-w-full m-1 p-1 flex flex-wrap justify-end gap-1 rounded border border-orange-500 bg-gray-50 text-xs text-gray-800">
+                <div className="flex w-full flex-wrap justify-end gap-2">
                     {searchTerm && (
-                        <span className="max-w-full px-2 py-1 flex items-center rounded-full bg-gray-200">
-                            <span className="truncate">Ricerca: &quot;{searchTerm}&quot;</span>
-                            <button type="button" aria-label="Rimuovi la ricerca" onClick={() => resetFilter(() => setSearchTerm(''))} className="ml-1 shrink-0 text-red-700">
-                                <XMarkIcon className="h-4 w-4" aria-hidden="true" />
-                            </button>
-                        </span>
+                        <FilterTag removeLabel="Rimuovi la ricerca" onRemove={() => resetFilter(() => setSearchTerm(''))}>
+                            Ricerca: &quot;{searchTerm}&quot;
+                        </FilterTag>
                     )}
                     {statusFilter !== 'all' && (
-                        <span className={`px-2 py-1 flex items-center rounded-full ${statusFilter === 'completed' ? 'bg-green-200' : 'bg-blue-200'}`}>
+                        <FilterTag removeLabel="Rimuovi il filtro" onRemove={() => resetFilter(() => setStatusFilter('all'))}>
                             {STATUS_OPTIONS.find(option => option.value === statusFilter)?.label}
-                            <button type="button" aria-label="Rimuovi il filtro" onClick={() => resetFilter(() => setStatusFilter('all'))} className="ml-1 shrink-0 text-red-700">
-                                <XMarkIcon className="h-4 w-4" aria-hidden="true" />
-                            </button>
-                        </span>
+                        </FilterTag>
                     )}
                 </div>
             )}
-
-            {isOpen && (
-                <div id="pannello-filtri" className="absolute right-0 top-full mt-1 w-72 p-4 rounded-lg border border-black bg-yellow-100 text-black shadow-xl shadow-black z-10">
-                    <div className="relative mb-4">
-                        <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-600 pointer-events-none" aria-hidden="true" />
-                        <input
-                            ref={searchRef}
-                            type="text"
-                            aria-label="Cerca tra le attività"
-                            placeholder="Cerca..."
-                            value={searchTerm}
-                            onChange={event => setSearchTerm(event.target.value)}
-                            className="w-full py-2 px-10 rounded-md border border-orange-700 font-mono text-sm text-black placeholder-gray-600"
-                        />
-                        {searchTerm && (
-                            <button
-                                type="button"
-                                aria-label="Cancella la ricerca"
-                                onClick={() => {
-                                    setSearchTerm('');
-                                    searchRef.current?.focus();
-                                }}
-                                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-orange-800"
-                            >
-                                <XMarkIcon className="h-5 w-5" aria-hidden="true" />
-                            </button>
-                        )}
-                    </div>
-                    <fieldset>
-                        <legend className="sr-only">Stato delle attività</legend>
-                        <div className="flex justify-between">
-                            {STATUS_OPTIONS.map(({ value, label }) => (
-                                <label key={value} className="flex items-center gap-2 cursor-pointer">
-                                    <input
-                                        type="radio"
-                                        name="stato-attivita"
-                                        value={value}
-                                        checked={statusFilter === value}
-                                        onChange={() => setStatusFilter(value)}
-                                        className="h-5 w-5 accent-blue-800"
-                                    />
-                                    {label}
-                                </label>
-                            ))}
-                        </div>
-                    </fieldset>
-                </div>
-            )}
-        </div>
+        </>
     );
 };
 
