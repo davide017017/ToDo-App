@@ -11,6 +11,7 @@ import TodoInput from './components/TodoList/TodoInput';
 import TodoItem from './components/TodoList/TodoItem';
 import TodoListTabs from './components/TodoList/TodoListTabs';
 import ConfirmationDialog from './components/UI/ConfirmationDialog';
+import IconButton from './components/UI/IconButton';
 import { SortOrderType, StatusFilterType } from './types';
 import { loadLists, saveLists } from './utils/storage';
 import { initialState, todoReducer } from './utils/todoReducer';
@@ -76,18 +77,17 @@ export default function Page() {
                     currentListId={currentListId}
                     selectList={listId => dispatch({ type: 'selectList', listId })}
                 />
-                <button
+                <IconButton
                     ref={manageButtonRef}
-                    type="button"
+                    label="Gestione Liste"
+                    Icon={Cog6ToothIcon}
+                    tooltipSide="left"
                     aria-expanded={isManagingLists}
                     aria-controls="gestione-liste"
                     onClick={() => setIsManagingLists(isOpen => !isOpen)}
                     onKeyDown={event => { if (event.key === 'Escape') setIsManagingLists(false); }}
-                    className="btn btn-secondary focus-on-dark mb-1"
-                >
-                    <Cog6ToothIcon className="h-5 w-5" aria-hidden="true" />
-                    <span><span className="sr-only sm:not-sr-only">Gestione </span>Liste</span>
-                </button>
+                    className="focus-on-dark mb-1"
+                />
             </div>
             <div className="paper rounded-b p-2 sm:p-4">
                 {isManagingLists && (

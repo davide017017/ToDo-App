@@ -1,5 +1,7 @@
 import React, { useRef, useState } from 'react';
+import { PencilIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { TodoList } from '../../types';
+import IconButton from '../UI/IconButton';
 
 type FormMode = 'create' | 'rename';
 
@@ -25,7 +27,7 @@ const ListNameForm: React.FC<ListNameFormProps> = ({ mode, initialName, onSubmit
     };
 
     return (
-        <form onSubmit={handleSubmit} className="mt-3 flex flex-col gap-2">
+        <form onSubmit={handleSubmit} className="mt-2 flex flex-col gap-2 sm:flex-row">
             <input
                 type="text"
                 autoFocus
@@ -77,17 +79,26 @@ const ListManagementControls: React.FC<ListManagementControlsProps> = ({ current
     };
 
     return (
-        <div id="gestione-liste" role="group" aria-label="Gestione Liste" onKeyDown={handleKeyDown} className="panel mb-3 p-3">
-            <div className="grid grid-cols-2 gap-2 sm:flex">
-                <button ref={createRef} type="button" aria-expanded={formMode === 'create'} onClick={() => setFormMode('create')} className="btn btn-primary col-span-2">
-                    Crea Lista
-                </button>
-                <button ref={renameRef} type="button" aria-expanded={formMode === 'rename'} onClick={() => setFormMode('rename')} className="btn btn-secondary">
-                    Rinomina Lista
-                </button>
-                <button type="button" onClick={requestDelete} className="btn btn-danger sm:ml-auto">
-                    Elimina Lista
-                </button>
+        <div id="gestione-liste" role="group" aria-label="Gestione Liste" onKeyDown={handleKeyDown} className="panel mb-3 p-1.5">
+            <div className="flex justify-between">
+                <div className="flex gap-2">
+                    <IconButton
+                        ref={createRef}
+                        label="Crea Lista"
+                        Icon={PlusIcon}
+                        variant="primary"
+                        aria-expanded={formMode === 'create'}
+                        onClick={() => setFormMode('create')}
+                    />
+                    <IconButton
+                        ref={renameRef}
+                        label="Rinomina Lista"
+                        Icon={PencilIcon}
+                        aria-expanded={formMode === 'rename'}
+                        onClick={() => setFormMode('rename')}
+                    />
+                </div>
+                <IconButton label="Elimina Lista" Icon={TrashIcon} variant="danger" tooltipSide="left" onClick={requestDelete} />
             </div>
             {formMode && (
                 <ListNameForm
