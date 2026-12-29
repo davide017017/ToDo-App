@@ -1,144 +1,121 @@
-import React, { useRef, useEffect } from 'react';
-import { FilterByType } from '../../page';
-import { AdjustmentsHorizontalIcon, CheckIcon, ClockIcon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import React, { useCallback, useRef, useState } from 'react';
+import { AdjustmentsHorizontalIcon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { StatusFilterType } from '../../types';
+import { useDismiss } from '../../utils/useDismiss';
+
+const STATUS_OPTIONS: { value: StatusFilterType; label: string }[] = [
+    { value: 'all', label: 'Tutte' },
+    { value: 'incomplete', label: 'In corso' },
+    { value: 'completed', label: 'Fatte' },
+];
 
 interface FilterControlsProps {
-    showFilters: boolean;
-    setShowFilters: React.Dispatch<React.SetStateAction<boolean>>;
-    filters: FilterByType;
-    setFilters: React.Dispatch<React.SetStateAction<FilterByType>>;
+    statusFilter: StatusFilterType;
+    setStatusFilter: (status: StatusFilterType) => void;
     searchTerm: string;
-    setSearchTerm: React.Dispatch<React.SetStateAction<string>>;
-    handleFilterChange: (filterName: keyof FilterByType, isEnabled: boolean) => void;
+    setSearchTerm: (searchTerm: string) => void;
 }
 
-const FilterControls: React.FC<FilterControlsProps> = ({ showFilters, setShowFilters, filters, setFilters, searchTerm, setSearchTerm, handleFilterChange }) => {
-    const dropdownRef = useRef<HTMLDivElement>(null);
+const FilterControls: React.FC<FilterControlsProps> = ({ statusFilter, setStatusFilter, searchTerm, setSearchTerm }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const searchRef = useRef<HTMLInputElement>(null);
+    const hasActiveFilters = statusFilter !== 'all' || searchTerm !== '';
 
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (dropdownRef.current && showFilters && !dropdownRef.current.contains(event.target as Node)) {
-                setShowFilters(false);
-            }
-        }; 
+    const close = useCallback((reason: 'escape' | 'outside') => {
+        setIsOpen(false);
+        if (reason === 'escape') buttonRef.current?.focus();
+    }, []);
+    useDismiss(containerRef, isOpen, close);
 
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, [showFilters, setShowFilters]);
-
+    const resetFilter = (reset: () => void) => {
+        reset();
+        buttonRef.current?.focus();
+    };
 
     return (
-        <div className="relative text-center justify-end items-center">
-            
-            <div className="flex justify-end">
-            
-                <button
-                    onClick={() => setShowFilters(!showFilters)}
-                    className={`
-                        bg-gradient-to-r from-yellow-400 to-yellow-100 border border-yellow-800 rounded-lg p-2 m-1 transition-colors duration-500 flex items-center
-                        hover:bg-gradient-to-r hover:from-yellow-200 hover:to-yellow-400
-                        focus:outline-none focus:ring-2 focus:ring-yellow-800
-                        ${showFilters ? 'outline-2 outline-blue-500 shadow-md shadow-blue-200/50' : ''}
-                        ${(filters.completed || filters.incomplete || searchTerm !== '') ? 'bg-gradient-to-r from-yellow-200 to-yellow-300' : ''}
-                    `}
-                >
-                    <AdjustmentsHorizontalIcon className="h-5 w-5 mx-2" />
-                    <span>Filtri</span>
-                    {(filters.completed || filters.incomplete || searchTerm !== '') && !showFilters && (
-                        <MagnifyingGlassIcon  className='ml-2 h-5 w-5 text-yellow-700' />
+        <div ref={containerRef} className="relative flex flex-col items-end min-w-0">
+            <button
+                ref={buttonRef}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls="pannello-filtri"
+                onClick={() => setIsOpen(open => !open)}
+                className={`bg-gradient-to-r from-yellow-400 to-yellow-100 border border-yellow-800 rounded-lg p-2 m-1 flex items-center hover:from-yellow-200 hover:to-yellow-400 ${isOpen ? 'ring-2 ring-yellow-800' : ''}`}
+            >
+                <AdjustmentsHorizontalIcon className="h-5 w-5 mx-2" aria-hidden="true" />
+                Filtri
+            </button>
+
+            {hasActiveFilters && !isOpen && (
+                <div className="max-w-full m-1 p-1 flex flex-wrap justify-end gap-1 rounded border border-orange-500 bg-gray-50 text-xs text-gray-800">
+                    {searchTerm && (
+                        <span className="max-w-full px-2 py-1 flex items-center rounded-full bg-gray-200">
+                            <span className="truncate">Ricerca: &quot;{searchTerm}&quot;</span>
+                            <button type="button" aria-label="Rimuovi la ricerca" onClick={() => resetFilter(() => setSearchTerm(''))} className="ml-1 shrink-0 text-red-700">
+                                <XMarkIcon className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                        </span>
                     )}
-                </button>
-            </div>
-            {/* Riepilogo filtri attivi (quando il pannello è chiuso) */}
-            {(filters.completed || filters.incomplete || searchTerm !== '') && !showFilters && (
-                <div className="max-w-full text-sm text-gray-700 m-1 p-1 bg-gray-50 rounded border border-orange-500 flex gap-2 items-center flex-col sm:flex-row">
-                    {searchTerm && <div className="px-2 py-1 bg-gray-200 rounded-full text-xs flex flew-row flex-nowrap items-center"><MagnifyingGlassIcon className="h-3 w-3 mr-1 text-orange-500"/> Ricerca: &quot;{searchTerm}&quot; <button onClick={() => setSearchTerm('')} className='ml-1 text-red-500'>X</button></div>} 
-                    {filters.completed && <div className="flex flex-nowrap px-1 py-1 bg-green-200 rounded-full text-xs items-center"><CheckIcon className="h-3 w-3 mr-1 text-green-500"/>Completati <button onClick={() => handleFilterChange('completed', false)} className='ml-1 text-red-500'>X</button></div>}
-                    {filters.incomplete && <div className="flex flex-nowrap px-1 py-1 bg-blue-200 rounded-full text-xs items-center"><ClockIcon className="h-3 w-3 mr-1 text-blue-500"/>Incompleti <button onClick={() => handleFilterChange('incomplete', false)} className='ml-1 text-red-500'>X</button></div>}
+                    {statusFilter !== 'all' && (
+                        <span className={`px-2 py-1 flex items-center rounded-full ${statusFilter === 'completed' ? 'bg-green-200' : 'bg-blue-200'}`}>
+                            {STATUS_OPTIONS.find(option => option.value === statusFilter)?.label}
+                            <button type="button" aria-label="Rimuovi il filtro" onClick={() => resetFilter(() => setStatusFilter('all'))} className="ml-1 shrink-0 text-red-700">
+                                <XMarkIcon className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                        </span>
+                    )}
                 </div>
             )}
 
-
-            {/* Pannello dei filtri a scomparsa */}
-            <div
-                ref={dropdownRef}
-                className={`shadow-xl shadow-black absolute right-0 mt-2 w-72 rounded-lg border-black z-10
-                    ${showFilters ? 'scale-100 max-h-[500px]' : 'scale-0 opacity-0 max-h-0'}
-                    transition-all duration-500 ease-in-out overflow-hidden
-                    bg-yellow-100 border rounded shadow-sm p-4 text-black ring-0 focus:outline-none`}
-                role="menu-filtro-ricerca" aria-orientation="vertical" aria-labelledby="menu-filtro-ricerca">
-                <div className="py-0 px-0" role="menu" aria-orientation="vertical" aria-labelledby="menu-filtro-ricerca">
-                    {/* Input di ricerca "Cerca per attività" */}
-                    <div className="mb-4 px-4">
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
-                            </div>
-                            <input
-                                type="text"
-                                placeholder="Cerca..."
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                                className={`font-mono border-orange-300 px-3 py-2 w-full focus:ring-2 focus:ring-orange-500 outline-none text-black
-                                    sm:text-sm block pl-10 pr-3 border rounded-md focus:outline-none`}
-
-                            />
-                            {searchTerm && (
-                                <button
-                                    onClick={() => setSearchTerm('')}
-                                    className="absolute inset-y-0 right-3 flex items-center text-orange-600 hover:text-orange-800 hover:animate-spin focus:outline-none"
-                                    style={{ color: '#ea580c' }}
-                                >
-                                    <XMarkIcon className="h-5 w-5" aria-hidden="true" />
-                                </button>
-                            )}
-                        </div>
+            {isOpen && (
+                <div id="pannello-filtri" className="absolute right-0 top-full mt-1 w-72 p-4 rounded-lg border border-black bg-yellow-100 text-black shadow-xl shadow-black z-10">
+                    <div className="relative mb-4">
+                        <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-600 pointer-events-none" aria-hidden="true" />
+                        <input
+                            ref={searchRef}
+                            type="text"
+                            aria-label="Cerca tra le attività"
+                            placeholder="Cerca..."
+                            value={searchTerm}
+                            onChange={event => setSearchTerm(event.target.value)}
+                            className="w-full py-2 px-10 rounded-md border border-orange-700 font-mono text-sm text-black placeholder-gray-600"
+                        />
+                        {searchTerm && (
+                            <button
+                                type="button"
+                                aria-label="Cancella la ricerca"
+                                onClick={() => {
+                                    setSearchTerm('');
+                                    searchRef.current?.focus();
+                                }}
+                                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-orange-800"
+                            >
+                                <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+                            </button>
+                        )}
                     </div>
-
-                    {/* Checkbox per filtri di completamento */}
-                    <div className="space-y-2 px-4">
+                    <fieldset>
+                        <legend className="sr-only">Stato delle attività</legend>
                         <div className="flex justify-between">
-                            <label className="inline-flex items-center cursor-pointer">
-                                <input
-                                    id="filter-completed"
-                                    name="filter-completed"
-                                    type="checkbox"
-                                    className="appearance-none focus:outline-none mr-2" 
-                                    checked={filters.completed}
-                                    onChange={(e) => handleFilterChange('completed', e.target.checked)}
-                                />
-                                <div
-                                    className={`relative w-6 h-6 rounded-md border-2 border-gray-300 transition-all duration-200
-                                        ${filters.completed ? 'bg-green-800 border-green-600 ring-2 ring-green-200 shadow-green-700 shadow-xl' : 'hover:border-gray-400'}`} 
-                                >
-                                    {filters.completed && <CheckIcon className="absolute inset-0 w-full h-full text-white" />}
-                                </div>
-                                <span className="text-gray-700" style={{marginLeft: '1.5rem'}}>Fatto</span> 
-                            </label>
-
-                            <label className="inline-flex items-center cursor-pointer">
-                                <input
-                                    id="filter-incomplete"
-                                    name="filter-incomplete"
-                                    type="checkbox"
-                                    className="appearance-none focus:outline-none mr-2" 
-                                    checked={filters.incomplete}
-                                    onChange={(e) => handleFilterChange('incomplete', e.target.checked)}
-                                />
-                                <div
-                                    className={`relative w-6 h-6 rounded-md border-2 border-gray-300 transition-all duration-200
-                                        ${filters.incomplete ? 'bg-blue-800 border-blue-600 ring-2 ring-blue-200 shadow-blue-700/50 shadow-lg' : 'hover:border-gray-400'}`} 
-                                >
-                                    {filters.incomplete && <ClockIcon className="absolute inset-0 w-full h-full text-white" />}
-                                </div>
-                                <span className="text-gray-700" style={{marginLeft: '1.5rem'}}>In Corso..</span> 
-                            </label>
+                            {STATUS_OPTIONS.map(({ value, label }) => (
+                                <label key={value} className="flex items-center gap-2 cursor-pointer">
+                                    <input
+                                        type="radio"
+                                        name="stato-attivita"
+                                        value={value}
+                                        checked={statusFilter === value}
+                                        onChange={() => setStatusFilter(value)}
+                                        className="h-5 w-5 accent-blue-800"
+                                    />
+                                    {label}
+                                </label>
+                            ))}
                         </div>
-                    </div>
+                    </fieldset>
                 </div>
-            </div>
+            )}
         </div>
     );
 };

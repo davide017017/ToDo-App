@@ -1,41 +1,26 @@
-import { TodoType, SortOrderType, FilterByType } from '../page'; 
+import { SortOrderType, StatusFilterType, TodoType } from '../types';
 
 export const getSortedTodos = (todos: TodoType[], sortOrder: SortOrderType): TodoType[] => {
     const sortedTodos = [...todos];
 
     switch (sortOrder) {
         case 'alphaAsc':
-            sortedTodos.sort((a, b) => a.text.localeCompare(b.text));
-            break;
+            return sortedTodos.sort((a, b) => a.text.localeCompare(b.text, 'it'));
         case 'alphaDesc':
-            sortedTodos.sort((a, b) => b.text.localeCompare(b.text));
-            break;
+            return sortedTodos.sort((a, b) => b.text.localeCompare(a.text, 'it'));
         case 'recent':
-            sortedTodos.sort((a, b) => b.createdAt - a.createdAt);
-            break;
+            return sortedTodos.sort((a, b) => b.createdAt - a.createdAt);
         case 'oldest':
-            sortedTodos.sort((a, b) => a.createdAt - b.createdAt);
-            break;
-        default:
-            break;
+            return sortedTodos.sort((a, b) => a.createdAt - b.createdAt);
     }
-    return sortedTodos;
 };
 
-export const getFilteredTodos = (sortedTodos: TodoType[], filters: FilterByType, searchTerm: string): TodoType[] => { 
-    let filteredTodos = [...sortedTodos]; 
+export const getFilteredTodos = (todos: TodoType[], status: StatusFilterType, searchTerm: string): TodoType[] => {
+    const search = searchTerm.trim().toLowerCase();
 
-    if (filters.completed) {
-        filteredTodos = filteredTodos.filter(todo => todo.completed);
-    }
-    if (filters.incomplete) {
-        filteredTodos = filteredTodos.filter(todo => !todo.completed);
-    }
-
-    if (searchTerm) {
-        const lowerSearchTerm = searchTerm.toLowerCase();
-        filteredTodos = filteredTodos.filter(todo => todo.text.toLowerCase().includes(lowerSearchTerm));
-    }
-
-    return filteredTodos;
+    return todos.filter(todo => {
+        if (status === 'completed' && !todo.completed) return false;
+        if (status === 'incomplete' && todo.completed) return false;
+        return todo.text.toLowerCase().includes(search);
+    });
 };

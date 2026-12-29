@@ -1,167 +1,123 @@
-'use client'
-
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ListBulletIcon } from '@heroicons/react/24/outline';
-import { TodoList } from '../../page';
+import { TodoList } from '../../types';
 
-interface ListManagementControlsProps {
-    isListManagementVisible: boolean;
-    setIsListManagementVisible: React.Dispatch<React.SetStateAction<boolean>>;
-    newListNameToCreate: string;
-    setNewListNameToCreate: React.Dispatch<React.SetStateAction<string>>;
-    createNewTodoList: () => void;
-    isRenamingList: boolean;
-    setIsRenamingList: React.Dispatch<React.SetStateAction<boolean>>;
-    currentListName: string;
-    setCurrentListName: React.Dispatch<React.SetStateAction<string>>;
-    renameCurrentTodoList: () => void;
-    showDeleteConfirmation: () => void;
-    newTodo: string;
-    setNewTodo:  React.Dispatch<React.SetStateAction<string>>;
-    addTodo: () => void;
-    isDeleteConfirmationVisible: boolean;
-    hideDeleteConfirmation: () => void;
-    deleteCurrentTodoList: () => void;
-    todoLists: TodoList[];
-    currentListId: string | null;
+type FormMode = 'create' | 'rename';
+
+interface ListNameFormProps {
+    mode: FormMode;
+    initialName: string;
+    onSubmit: (name: string) => void;
+    onCancel: () => void;
 }
 
-const ListManagementControls: React.FC<ListManagementControlsProps> = ({
-    isListManagementVisible, setIsListManagementVisible, newListNameToCreate, setNewListNameToCreate, createNewTodoList,currentListName, setCurrentListName, renameCurrentTodoList, showDeleteConfirmation,
-}) => {
+const FORM_TEXT = {
+    create: { label: 'Nome nuova lista', submit: 'Crea', color: 'bg-green-700 hover:bg-green-800 text-white' },
+    rename: { label: 'Nuovo nome della lista', submit: 'Rinomina', color: 'bg-yellow-400 hover:bg-yellow-500 text-black' },
+};
 
-    // Stati per la visibilità degli input e bottone attivo
-    const [isCreateListInputVisible, setIsCreateListInputVisible] = useState(false);
-    const [isRenameListInputVisible, setIsRenameListInputVisible] = useState(false);
-    const [activeButton, setActiveButton] = useState< 'create' | 'rename' | null>(null); 
+const ListNameForm: React.FC<ListNameFormProps> = ({ mode, initialName, onSubmit, onCancel }) => {
+    const [name, setName] = useState(initialName);
+    const { label, submit, color } = FORM_TEXT[mode];
 
-    // Classi CSS per l'animazione (mantieni quelle esistenti)
-    const FILTER_CONTAINER_TRANSITION_CLASSES = " transition-opacity transition-all duration-1000 ease-in-out transform origin-top-right";
-    const FILTER_CONTAINER_OPEN_CLASSES = "scale-100 opacity-100";
-    const FILTER_CONTAINER_CLOSED_CLASSES = "scale-0 opacity-0";
-    const FILTER_ACTIVE_CLASS = "bg-yellow-400 text-gray-800 hover:bg-yellow-500 ring-2 ring-offset-2 ring-yellow-400 shadow-2xl shadow-yellow-300";
-    const FILTER_INACTIVE_CLASS = "bg-yellow-100 text-gray-700 hover:bg-yellow-200";
-
-    // Effetto per gestire la chiusura del div con ESC
-    useEffect(() => {
-        const handleEscClose = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                if (isCreateListInputVisible || isRenameListInputVisible) {
-                    setIsCreateListInputVisible(false);
-                    setIsRenameListInputVisible(false);
-                    setActiveButton(null);
-                } else if (isListManagementVisible) {
-                    setIsListManagementVisible(false);
-                }
-            }
-        };
-
-        document.addEventListener('keydown', handleEscClose);
-
-        return () => {
-            document.removeEventListener('keydown', handleEscClose); // Cleanup quando il componente viene smontato
-        };
-    }, [isCreateListInputVisible, isRenameListInputVisible, isListManagementVisible, setIsListManagementVisible, setActiveButton, setIsCreateListInputVisible, setIsRenameListInputVisible]);
+    const handleSubmit = (event: React.FormEvent) => {
+        event.preventDefault();
+        if (name.trim()) onSubmit(name);
+    };
 
     return (
-        <div>
-            {/* Bottone per attivare/disattivare il div di gestione liste */}
+        <form onSubmit={handleSubmit} className="pt-4 flex flex-col gap-3">
+            <input
+                type="text"
+                autoFocus
+                aria-label={label}
+                placeholder={`${label}...`}
+                value={name}
+                onChange={event => setName(event.target.value)}
+                className="w-full p-1 border border-gray-700 rounded text-black text-sm text-center placeholder-gray-600"
+            />
+            <div className="flex justify-center gap-2">
+                <button type="submit" className={`${color} font-medium py-1 px-2 rounded-md text-sm`}>{submit}</button>
+                <button type="button" onClick={onCancel} className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium py-1 px-2 rounded-md text-sm">Annulla</button>
+            </div>
+        </form>
+    );
+};
+
+interface ListManagementControlsProps {
+    currentList: TodoList | undefined;
+    createList: (name: string) => void;
+    renameList: (listId: string, name: string) => void;
+    requestDelete: () => void;
+}
+
+const ListManagementControls: React.FC<ListManagementControlsProps> = ({ currentList, createList, renameList, requestDelete }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [formMode, setFormMode] = useState<FormMode | null>(null);
+    const containerRef = React.useRef<HTMLDivElement>(null);
+    const focusButton = (name: 'toggle' | FormMode) =>
+        containerRef.current?.querySelector<HTMLElement>(`[data-button="${name}"]`)?.focus();
+
+    const closeForm = () => {
+        if (formMode) focusButton(formMode);
+        setFormMode(null);
+    };
+
+    const handleKeyDown = (event: React.KeyboardEvent) => {
+        if (event.key !== 'Escape' || !isOpen) return;
+        if (formMode) {
+            closeForm();
+        } else {
+            setIsOpen(false);
+            focusButton('toggle');
+        }
+    };
+
+    const handleSubmit = (name: string) => {
+        if (formMode === 'create') createList(name);
+        if (formMode === 'rename' && currentList) renameList(currentList.id, name);
+        closeForm();
+    };
+
+    return (
+        <div ref={containerRef} onKeyDown={handleKeyDown}>
             <div className="mb-2 flex justify-center">
                 <button
-                    onClick={() => setIsListManagementVisible(!isListManagementVisible)}
-                    className={` flex items-center py-2 px-3 rounded transition-colors duration-300 border border-black ${isListManagementVisible ? FILTER_ACTIVE_CLASS : FILTER_INACTIVE_CLASS}`}
+                    type="button"
+                    data-button="toggle"
+                    aria-expanded={isOpen}
+                    onClick={() => {
+                        setIsOpen(open => !open);
+                        setFormMode(null);
+                    }}
+                    className={`flex items-center py-2 px-3 rounded border border-black text-gray-800 ${isOpen ? 'bg-yellow-400 hover:bg-yellow-500 ring-2 ring-offset-2 ring-yellow-400' : 'bg-yellow-100 hover:bg-yellow-200'}`}
                 >
-                    <ListBulletIcon className="h-5 w-5 mr-2" />
+                    <ListBulletIcon className="h-5 w-5 mr-2" aria-hidden="true" />
                     Gestione Liste
                 </button>
             </div>
 
-            {/* Div a scomparsa per la gestione delle liste */}
-            {isListManagementVisible && ( // Renderizza il div solo se isListManagementVisible è true
-                <div className={`${FILTER_CONTAINER_TRANSITION_CLASSES}
-                    ${isListManagementVisible ? FILTER_CONTAINER_OPEN_CLASSES : FILTER_CONTAINER_CLOSED_CLASSES}
-                    rounded-lg mb-4 bg-yellow-100 overflow-hidden p-4 border border-black gap-1`}>
-
-                    <div className="flex justify-center">
-                        {/* Bottoni Crea, Rinomina, Elimina Lista */}
-                        <div className="flex gap-3 align-middle">
-                            <button
-                                onClick={() => {
-                                    setIsCreateListInputVisible(true);
-                                    setIsRenameListInputVisible(false);
-                                    setActiveButton('create');
-                                }}
-                                className={`bg-green-600 hover:bg-green-700 text-white font-medium py-1 px-2 rounded-md text-sm ${activeButton === 'create' ? 'ring-2 ring-offset-2 ring-green-500' : ''}`}
-                            >
-                                Crea Lista
-                            </button>
-
-                            <button
-                                onClick={() => {
-                                    setIsRenameListInputVisible(true);
-                                    setIsCreateListInputVisible(false);
-                                    setActiveButton('rename');
-                                }}
-                                className={`bg-yellow-400 hover:bg-yellow-500 text-black font-medium py-1 px-2 rounded-md text-sm ${activeButton === 'rename' ? 'ring-2 ring-offset-2 ring-yellow-400' : ''}`}
-                            >
-                                Rinomina Lista
-                            </button>
-
-                            <button
-                                onClick={showDeleteConfirmation}
-                                className="bg-red-600 hover:bg-red-700 text-white font-medium py-1 px-2 rounded-md text-sm"
-                            >
-                                Elimina Lista
-                            </button>
-                        </div>
+            {isOpen && (
+                <div className="mb-4 mt-3 p-4 rounded-lg border border-black bg-yellow-100">
+                    <div className="flex justify-center gap-3">
+                        <button type="button" data-button="create" aria-expanded={formMode === 'create'} onClick={() => setFormMode('create')} className={`bg-green-700 hover:bg-green-800 text-white font-medium py-1 px-2 rounded-md text-sm ${formMode === 'create' ? 'ring-2 ring-offset-2 ring-green-700' : ''}`}>
+                            Crea Lista
+                        </button>
+                        <button type="button" data-button="rename" aria-expanded={formMode === 'rename'} onClick={() => setFormMode('rename')} className={`bg-yellow-400 hover:bg-yellow-500 text-black font-medium py-1 px-2 rounded-md text-sm ${formMode === 'rename' ? 'ring-2 ring-offset-2 ring-yellow-500' : ''}`}>
+                            Rinomina Lista
+                        </button>
+                        <button type="button" onClick={requestDelete} className="bg-red-600 hover:bg-red-700 text-white font-medium py-1 px-2 rounded-md text-sm">
+                            Elimina Lista
+                        </button>
                     </div>
-
-                    {/* Input Crea Lista (RENDERIZZATO CONDIZIONALMENTE) */}
-                    {isCreateListInputVisible && (
-                        <div className="p-2">
-                            <div className="flex items-center space-x-2 p-1">
-                                <input
-                                    type="text"
-                                    placeholder="Nome nuova lista..."
-                                    value={newListNameToCreate}
-                                    onChange={(e) => setNewListNameToCreate(e.target.value)}
-                                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); createNewTodoList(); } }}
-                                    className="p-1 border border-green-500 rounded w-full focus:ring-2 focus:ring-green-500 outline-none text-black text-sm text-center" />
-                            </div>
-                            <div className="flex justify-center space-x-2 p-1">
-                                <button
-                                    onClick={createNewTodoList}
-                                    className="bg-green-600 hover:bg-green-700 text-white font-medium py-1 px-2 rounded-md text-sm"
-                                >
-                                    Crea
-                                </button>
-                                <button
-                                    onClick={() => { setIsCreateListInputVisible(false); setActiveButton(null); }}
-                                    className="bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-1 px-2 rounded-md text-sm"
-                                >
-                                    Annulla
-                                </button>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Input Rinomina Lista (RENDERIZZATO CONDIZIONALMENTE) */}
-                    {isRenameListInputVisible && (
-                        <div className="p-2">
-                            <div className="flex items-center space-x-2 p-1">
-                                <input
-                                    type="text"
-                                    placeholder={`Rinomina lista "${currentListName}"`}
-                                    value={currentListName}
-                                    onChange={(e) => setCurrentListName(e.target.value)}
-                                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); renameCurrentTodoList(); } }}
-                                    className="p-1 border border-yellow-400 rounded w-full focus:ring-2 focus:ring-yellow-400 outline-none text-black text-sm text-center" />
-                            </div>
-                            <div className="flex justify-center space-x-2 p-1">
-                                <button onClick={renameCurrentTodoList} className="bg-yellow-400 hover:bg-yellow-600 text-black font-medium py-1 px-2 rounded-md text-sm">Rinomina</button>
-                                <button onClick={() => { setIsRenameListInputVisible(false); setActiveButton(null); }} className="bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-1 px-2 rounded-md text-sm">Annulla</button>
-                            </div>
-                        </div>
+                    {formMode && (
+                        <ListNameForm
+                            key={`${formMode}-${currentList?.id}`}
+                            mode={formMode}
+                            initialName={formMode === 'rename' ? currentList?.name ?? '' : ''}
+                            onSubmit={handleSubmit}
+                            onCancel={closeForm}
+                        />
                     )}
                 </div>
             )}
