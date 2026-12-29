@@ -9,7 +9,7 @@ Applicazione web per gestire più liste di attività. I dati restano nel browser
 ## Funzioni
 
 - Più liste: creazione, rinomina ed eliminazione con conferma
-- Attività: aggiunta, modifica, completamento ed eliminazione
+- Attività: aggiunta, modifica, completamento ed eliminazione con conferma
 - Contatore delle attività completate
 - Ricerca, filtro per stato (tutte, in corso, fatte) e ordinamento per data o alfabetico
 - Salvataggio automatico, con recupero dei dati validi se quelli salvati sono danneggiati
